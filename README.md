@@ -1,10 +1,12 @@
-# Visual Agent Teacher
+# Visual Teacher · ilk sürüm
+
+> Bu depo Visual Teacher'ın **ilk sürümüdür** (tek ajan + hazır animasyon motoru). Güncel sürüm: **[qDeizer/visual-teacher](https://github.com/qDeizer/visual-teacher)**.
 
 **Teknik konuları ön bilgi gerektirmeden izlenebilen, etkileşimli görsel derslere dönüştüren yapay zekâ ajanı.**
 
 *An AI agent skill that turns any technical topic into an interactive, step-by-step visual lesson.*
 
-**[▶ Örnek dersleri tarayıcıda aç](https://qdeizer.github.io/visual-agent-teacher/demo/)**
+**[▶ Örnek dersleri tarayıcıda aç](https://qdeizer.github.io/visual-teacher-v1/demo/)**
 
 ![Yapay sinir ağında ileri yayılım dersi](media/mlp-10.jpg)
 
