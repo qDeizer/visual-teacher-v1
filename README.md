@@ -1,12 +1,16 @@
 # Visual Agent Teacher
 
-Herhangi bir konuyu — makine öğrenmesi, bilgisayar ağları, fizik, istatistik, biyoloji, kodlama, sistem mimarisi — **etkileşimli, görsel ve adım adım ilerleyen bir öğrenme laboratuvarına** dönüştüren bir AI ajan skill'i ve onun çalıştığı ortam.
+**Teknik konuları ön bilgi gerektirmeden izlenebilen, etkileşimli görsel derslere dönüştüren yapay zekâ ajanı.**
 
-Amaç, bir konuyu öğrenirken düz metin okumak yerine o konunun **çalışan bir modelinin** içinde dolaşmak: sayıların formüllere nereden geldiğini görmek, her terimi anlamak, süreci kendi hızında ve kendi detay seviyesinde izlemek, sonra aynı problemi başka değerlerle kendin çözmek.
+*An AI agent skill that turns any technical topic into an interactive, step-by-step visual lesson.*
 
-## Temel fikir
+**[▶ Örnek dersleri tarayıcıda aç](https://qdeizer.github.io/visual-agent-teacher/demo/)**
 
-AI'a sıfırdan HTML ve animasyon kodu yazdırmak yerine ona **hazır bir sahne ve fiil kütüphanesi** veriyoruz. AI sadece *ne anlatılacağını* yazar; *nasıl çizileceği ve hareket edeceği* motorun işidir.
+![Yapay sinir ağında ileri yayılım dersi](media/mlp-10.jpg)
+
+## Fikir
+
+Yapay zekâya sıfırdan HTML ve animasyon kodu yazdırmak yerine ona hazır bir **sahne ve fiil kütüphanesi** verilir. Yapay zekâ yalnızca *neyin, hangi sırayla, hangi örnekle* anlatılacağını kurgular; sahneyi çizmek, canlandırmak, adım adım gezinme ve hız / detay kontrolü motorun işidir.
 
 ```js
 const ag = sahne.sinirAgi({ katmanlar: [2, 3, 1] })
@@ -17,35 +21,50 @@ await ag.dugum('h1').parlat()
 await ag.ileriYayilim({ adimAdim: true })
 ```
 
-```
-Ders içeriği   → AI yazar      (konu, sıra, anlatım, veri)
-Bileşenler     → bu repo       (sinirAgi, tablo, grafik, izgara, hucre, ...)
-Temel nesne    → bu repo       (tasi, parlat, titre, bol, soldur, ...)
-Hareket        → GSAP          (zamanlama, eğriler)
-```
-
-## Durum
-
-🚧 **Tasarım aşaması.** Henüz çalışan kod yok; gereksinimler ve mimari kararlar yazıya dökülüyor.
-
-## Belgeler
-
-| Belge | İçerik |
+| Katman | Kim yazar? |
 |---|---|
-| [docs/ISTEKLER.md](docs/ISTEKLER.md) | Kullanıcı istekleri ve kabul ölçütleri — projenin pusulası |
-| [docs/MIMARI.md](docs/MIMARI.md) | Alınan mimari kararlar: katmanlar, nesne modeli, seçim dili, skill yapısı |
-| [docs/ARASTIRMA.md](docs/ARASTIRMA.md) | Saha araştırması: önceki denemeler, hazır araçlar, ilham kaynakları |
+| Ders içeriği: konu, sıra, anlatım, örnek veri | Yapay zekâ ajanı |
+| Bileşenler: sinir ağı, tablo, grafik, durum makinesi… | Bu depo (motor) |
+| Hareket dili: taşı, parlat, böl, soldur, uçur… | Bu depo (motor) |
 
-## Planlanan yapı
+## Bir dersin özellikleri
+
+- **Sıfır ön bilgi.** Her terim kullanılmadan önce sözlükle tanıtılır.
+- **Her sayının kaynağı görünür.** Formüller hem sembolle hem sözle yazılır, değerler formüle "uçarak" gelir.
+- **Üç kademeli gezinme.** Bölüm, adım ve mikro adım; okla ilerleme, geri sarma.
+- **Detay seviyesi.** Aynı süreç farklı derinlikte izlenebilir.
+- **Doğrulanmış içerik.** Her ders, dış bir kaynağın çözülmüş örneğiyle otomatik kontrol edilir; kontrol geçmezse ders derlenmez.
+- **Tek dosya.** Çıktı, internet gerektirmeyen tek bir HTML dosyası.
+
+## Ekranlar
+
+| | |
+|---|---|
+| ![tanh aktivasyonu](media/mlp-06.jpg) | ![TCP el sıkışma](media/tcp-05.jpg) |
+| **MLP dersi.** tanh aktivasyonu ve örnek nöronun yeri. | **TCP dersi.** İstemci ve sunucunun durum makineleri. |
+
+![Hareket dili](media/film-level.png)
+**Hareket dili.** "Eşitleme" adımının animasyonundan kareler (%5 → %100): çubuklar, ortalamanın "hepsi eşit paylaşsaydı" sezgisini gösterecek şekilde eşitleniyor.
+
+## Kullanım
+
+Skill, Claude Code ve benzeri ajan araçlarına kurulur (`skill/`). Ajan yalnızca bir `lesson.js` yazar; derleme ve kalite kontrolü betiklerle yapılır:
+
+```bash
+npm run lesson -- playground/run-01/lesson.js   # lab.html üretir, doğrulama kontrollerini çalıştırır
+npm run qa -- playground/run-01/lab.html        # görsel kalite kontrolü
+```
+
+## Klasörler
 
 ```
-skill/                     ← kurulacak Claude skill'i
-├── SKILL.md
-├── references/
-├── assets/                ← lab şablonu + motor
-└── scripts/               ← otomatik test (QA)
-engine/                    ← motorun geliştirme kaynağı
-playground/                ← deneme sayfaları (bakteri, nöral ağ, ...)
-runs/                      ← üretim + inceleme döngüsü çıktıları
-docs/
+skill/        kurulacak ajan skill'i (SKILL.md, referanslar, motor, betikler)
+engine/       motorun geliştirme kaynağı
+playground/   örnek dersler (lesson.js)
+demo/         derlenmiş örnek dersler (GitHub Pages)
+docs/         istekler, mimari kararlar, araştırma ve test rehberi
 ```
+
+---
+
+Geliştiren: **Taha Arvas** · [LinkedIn](https://www.linkedin.com/in/taha-arvas/) · [GitHub](https://github.com/qDeizer)
